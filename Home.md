@@ -47,6 +47,34 @@ protected void onCreate(Bundle savedInstanceState) {
 }
 ```
 
+Don't forget to override the following methods:
+
+```java
+@Override
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    webView.onActivityResult(requestCode, resultCode, data);
+}
+
+@Override
+protected void onRestoreInstanceState(Bundle savedInstanceState) {
+    super.onRestoreInstanceState(savedInstanceState);
+    webView.onRestoreInstanceState(savedInstanceState);
+}
+
+@Override
+public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    webView.onRequestPermissionResult(requestCode, permissions, grantResults);
+}
+
+@Override
+protected void onSaveInstanceState(Bundle outState) {
+    super.onSaveInstanceState(outState);
+    webView.onSavedInstanceState(outState);
+}
+```
+
 ### Using the ProWebViewControl
 
 Add this to your layout:
