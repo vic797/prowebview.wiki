@@ -4,11 +4,17 @@
 `public class ProWebView extends WebView implements DownloadListener, NestedScrollingChild`
 
 java.lang.Object
+
 &#8618; android.view.View
+
 &nbsp;&nbsp;&#8618; android.view.ViewGroup
+
 &nbsp;&nbsp;&nbsp;&nbsp;&#8618; android.widget.AbsoluteLayout
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8618; android.webkit.WebView 
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8618; vcm.github.webkit.proview.ProWebView
+
 
 ProWebView is another WebView for android with more functionality and without the hell of the WebClient and the WebChomeClient. With ProWebView you don't have to worry about asking permissions, file download, file upload, JS alerts and dialogs, links without protocols, cache managing and/or cookies managing. ProWebView also supports XML attributes, private mode, block ads and nested scrolling.
 
