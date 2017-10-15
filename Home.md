@@ -43,6 +43,7 @@ protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity_main);
     ProWebView webView = (ProWebView) findViewById(R.id.webview);
+    webView.setActivity(this); // Also works with fragments!
     webView.loadUrl("http://www.google.com/");
 }
 ```
