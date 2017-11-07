@@ -74,6 +74,12 @@ protected void onSaveInstanceState(Bundle outState) {
     super.onSaveInstanceState(outState);
     webView.onSavedInstanceState(outState);
 }
+
+@Override
+protected void onDestroy() {
+    super.onDestroy();
+    webView.onDestroy();
+}
 ```
 
 ### Using the ProWebViewControl
