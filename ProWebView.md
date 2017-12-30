@@ -94,7 +94,7 @@ ProWebView requires the following permissions:
 |String&#91;&#93;|[getBlacklistedHostsArray()](#getBlacklistedHostsArray) Get the list of the blocked hosts|
 |List&lt;String&gt;|[getBlacklistedHosts()](#getBlacklistedHosts) Get the list of the blocked hosts **Deprecated**|
 |ConnectionMode|[getConnectionMode()](#getConnectionMode) Get the current connection mode|
-|String&#91;&#93;|[getConsoleMessagesArray()](#getConsoleMessagesArray) Get the list of the blocked hosts|
+|ConsoleMessage&#91;&#93;|[getConsoleMessagesArray()](#getConsoleMessagesArray) Get the list of the blocked hosts|
 |List&lt;ConsoleMessage&gt;|[getConsoleMessages()](#getConsoleMessages) Get a list of all the console messages **Deprecated**|
 |String|[getDefaultProtocol()](#getDefaultProtocol) Get the current default protocol|
 |String&#91;&#93;|[getForwardStackArray()](#getForwardStackArray) Get the forward stack. If the private mode is enabled this function will return null|
