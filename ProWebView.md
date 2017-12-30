@@ -39,7 +39,7 @@ ProWebView requires the following permissions:
 |blankHtml|string|-|`setAboutBlankHtml(String)`|
 |home|string|-|`setHomeUrl(String)` or `setHomeUrl(Uri)`|
 |defaultProtocol|string|-|`setDefaultProtocol(String)`|
-|targetView|reference|View ID|`setTargetView(ViewGroup)`|
+|~~targetView~~|reference|View ID (removed on version 2.0)|`setTargetView(ViewGroup)`|
 |privateMode|boolean|-|`privateModeActive(boolean)`|
 |locationMode|enum|modeBoth - modeFine - modeCoarse|`setLocationMode(LocationMode)`|
 |cookiesEnabled|boolean|-|`setCookiesEnabled(boolean)` and `setThirdPartyCookiesEnabled(boolean)`|
@@ -89,12 +89,16 @@ ProWebView requires the following permissions:
 |boolean|[cancelCodeRequest()](#cancelCodeRequest) Calcel the current active cource code request|
 |void|[deleteData()](#deleteData) Delete all the navigation data. This method does not delete the application cache|
 |String|[getAboutBlankHtml](#getAboutBlankHtml) Get the current HTML for `about:blank`|
-|List&lt;String&gt;|[getBackStack()](#getBackStack) Get the back stack. If the private mode is enabled this function will return null|
-|List&lt;String&gt;|[getBlacklistedHosts()](#getBlacklistedHosts) Get the list of the blocked hosts|
+|String&#91;&#93;|[getBackStackArray()](#getBackStackArray) Get the back stack. If the private mode is enabled this function will return null|
+|List&lt;String&gt;|[getBackStack()](#getBackStack) Get the back stack. If the private mode is enabled this function will return null **Deprecated**|
+|String&#91;&#93;|[getBlacklistedHostsArray()](#getBlacklistedHostsArray) Get the list of the blocked hosts|
+|List&lt;String&gt;|[getBlacklistedHosts()](#getBlacklistedHosts) Get the list of the blocked hosts **Deprecated**|
 |ConnectionMode|[getConnectionMode()](#getConnectionMode) Get the current connection mode|
-|List&lt;ConsoleMessage&gt;|[getConsoleMessages()](#getConsoleMessages) Get a list of all the console messages|
+|String&#91;&#93;|[getConsoleMessagesArray()](#getConsoleMessagesArray) Get the list of the blocked hosts|
+|List&lt;ConsoleMessage&gt;|[getConsoleMessages()](#getConsoleMessages) Get a list of all the console messages **Deprecated**|
 |String|[getDefaultProtocol()](#getDefaultProtocol) Get the current default protocol|
-|List&lt;String&gt;|[getForwardStack()](#getForwardStack) Get the forward stack. If the private mode is enabled this function will return null|
+|String&#91;&#93;|[getForwardStackArray()](#getForwardStackArray) Get the forward stack. If the private mode is enabled this function will return null|
+|List&lt;String&gt;|[getForwardStack()](#getForwardStack) Get the forward stack. If the private mode is enabled this function will return null **Deprecated**|
 |void|[goHome()](#goHome) Load the current home page. If the home page is null it will load `about:blank`
 |String|[getHomeUrl()](#getHomeUrl) Get the current home page|
 |LocationMode|[getLocationMode()](#getLocationMode) Get the current location mode|
@@ -231,13 +235,27 @@ ProWebView supports custom HTML code for `about:blank`. If you set any HTML stri
 ##### Returns
 * a string with the HTML code for `about:blank`.
 
+#### <a name="getBackStackArray">getBackStackArray()</a>
+ProWebView manages its own back stack. This method gets all the previously visited web sites
+
+##### Returns
+* an array with the previously visited web sites
+
 #### <a name="getBackStack">getBackStack()</a>
+**Deprecated**
 ProWebView manages its own back stack. This method gets all the previously visited web sites
 
 ##### Returns
 * a read-only list with the previously visited web sites
 
+#### <a name="getBlacklistedHostsArray">getBlacklistedHostsArray()</a>
+ProWebView offers you the possibility to block any host. You can get a list of all the blocked hosts.
+
+##### Returns
+* an array with all the hosts that are blocked
+
 #### <a name="getBlacklistedHosts">getBlacklistedHosts()</a>
+**Deprecated**
 ProWebView offers you the possibility to block any host. You can get a list of all the blocked hosts.
 
 ##### Returns
@@ -267,7 +285,15 @@ Any of:
 * `ConnectionMode.CONNECTION_WIFI`: if connected to a WiFi network.
 * `ConnectionMode.CONNECTION_NONE`: if there is not connected or the permissions are missing.
 
+#### <a name="getConsoleMessagesArray">getConsoleMessagesArray()</a>
+Get a list of all the messages sended by JavaScript from the current web site.
+
+##### Returns
+
+* an array of [ConsoleMessage](https://developer.android.com/reference/android/webkit/ConsoleMessage.html)
+
 #### <a name="getConsoleMessages">getConsoleMessages()</a>
+**Deprecated**
 Get a list of all the messages sended by JavaScript from the current web site.
 
 ##### Returns
